@@ -67,7 +67,9 @@ class AzureBlobStorageWrapper:
                 blob=blob_name
             )
             
-            os.makedirs(os.path.dirname(file_name), exist_ok=True)
+            dir_name = os.path.dirname(file_name)
+            if dir_name:  # Only create directory if there is one
+                os.makedirs(dir_name, exist_ok=True)
             
             with open(file_name, "wb") as download_file:
                 download_stream = blob_client.download_blob()

@@ -22,3 +22,5 @@ MANIFEST
 
 .env
 *.env
+*.txt
+test.py
